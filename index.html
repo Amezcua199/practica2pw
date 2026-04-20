@@ -11,8 +11,8 @@
 <body class="bg-light">
     <div class="container-fluid">
         <div class="row">
-            <div class="col-2 bg-dark vh-100 ps-0">
-                <header class="text-white text-center pt-3 fs-5">Práctica 2</header>
+            <div class="col-2 bg-dark min-vh-100 ps-0">
+                <header class="text-white text-center pt-5 fs-5">Práctica 2</header>
                 <nav class="navbar">
                     <ul class="list-unstyled text-white">
                         <li class="nav-item pt-5 ps-5">Inicio</li>
@@ -24,52 +24,84 @@
                     </ul>
                 </nav>
             </div>
-            <div class="col-10 bg-light vh-100 ps-5 pe-5">
-                <div>
+            <div class="col-10 bg-light min-vh-100 ps-5 pe-5">
+                <div id="agregar">
                     <h1 class="pt-5">Gestión de productos</h1>
-                    <form id="formularioRegistro" class="bg-white p-4 rounded shadow-sm">
-                        <div class="row">
-                            <div class="col-md-2">
-                                <div class="mb-3">
-                                    <label for="nombre" class="form-label fs-5">ID / No. Inventario</label>
-                                    <input type="number" class="form-control" id="id-producto" required
-                                        placeholder="Ejemplo: 1">
+                    <div id="container-agregar" class="bg-white p-4 rounded shadow-sm">
+                        <h2 class="pb-2">Registro de productos</h2>
+                        <form id="formulario-registro">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="mb-3">
+                                        <label for="nombre" class="form-label fs-5">ID / No. Inventario</label>
+                                        <input type="number" class="form-control" min="0" max="10000" oninput="if(Number(this.value) > 10000) this.value = 10000;" id="id-producto" required
+                                            placeholder="Ejemplo: 1">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="cuenta" class="form-label fs-5">Nombre</label>
+                                        <input type="text" class="form-control" id="nombre-producto" required
+                                            placeholder="Ejemplo: Mandarina">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div>
+                                        <label for="departamento-producto" class="form-label fs-5">Departamento</label>
+                                        <select id="departamento-producto" class="form-select form-select mb-3" name="departamento" required>
+                                            <option selected>Selecciona un departamento</option>
+                                            <option value="Frutas">Frutas</option>
+                                            <option value="Verduras">Verduras</option>
+                                            <option value="Lácteos">Lácteos</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="mb-3">
-                                    <label for="cuenta" class="form-label fs-5">Nombre</label>
-                                    <input type="text" class="form-control" id="nombre-producto" required
-                                        placeholder="Ejemplo: Mandarina">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div>
-                                    <label for="charla" class="form-label fs-5">Departamento</label>
-                                    <select id="charla" class="form-select form-select mb-3" name="charla" required>
-                                        <option selected>Selecciona un departamento</option>
-                                        <option value="Frutas">Frutas</option>
-                                        <option value="Verduras">Verduras</option>
-                                        <option value="Lácteos">Lácteos</option>
-
-                                    </select>
-                                </div>
-                            </div>
+                            <button type="submit" class="btn btn-success w-100" onclick="guardarProducto(event)">Registrar
+                                Producto</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="botones-filtrado" class="text-center my-3">
+                    <div class="bg-white d-inline-block p-3 justify-content-center align-items-center mb-2 mt-2 rounded shadow-sm">
+                        <div class="d-flex flex-wrap justify-content-center gap-3 mb-2 mt-2">
+                            <button type="button" class="btn btn-outline-dark" onclick="filtrar('todos')">Mostrar todo</button>
+                            <button type="button" class="btn btn-outline-primary" onclick="filtrar('Lácteos')">Lácteos</button>
+                            <button type="button" class="btn btn-outline-success" onclick="filtrar('Frutas')">Frutas</button>
+                            <button type="button" class="btn btn-outline-warning" onclick="filtrar('Verduras')">Verduras</button>
+                            <input type="checkbox" class="btn-check" id="btn-check-show" checked autocomplete="off" onchange="toggleLista()">
+                            <label class="btn btn-danger" for="btn-check-show" id="label-toggle">Ocultar lista</label>
                         </div>
-
-
-                        <button type="submit" class="btn btn-success w-100" onclick="guardarProducto(event)">Registrar
-                            Producto</button>
-                    </form>
+                        <div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div id="listar" class="bg-light">
+                    <div class="col-12 bg-white p-4 rounded shadow-sm">
+                        <h2 class="pb-2">Listado de Productos</h2>
+                        <div id="container-listar" class="table-responsive d-none">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col" class="ps-3">ID / Inventario</th>
+                                        <th scope="col">Nombre del Producto</th>
+                                        <th scope="col">Departamento</th>
+                                        <th scope="col" class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-cuerpo">
+                                
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
+            
+            
         </div>
-
-    </div>
-
-
-
-
+    </div> 
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
         integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
         crossorigin="anonymous"></script>
@@ -78,5 +110,4 @@
         crossorigin="anonymous"></script>
     <script src="js/app.js"></script>
 </body>
-
 </html>
